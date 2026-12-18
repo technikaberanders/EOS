@@ -6,10 +6,10 @@
 # the root directory (no add-on folder as usual).
 
 name: "Akkudoktor-EOS"
-version: "0.4.1"
+version: "0.4.1-mqtt1"
 slug: "eos"
-description: "Akkudoktor-EOS add-on"
-url: "https://github.com/Akkudoktor-EOS/EOS"
+description: "Akkudoktor-EOS add-on (fork with full MQTT sensor export)"
+url: "https://github.com/technikaberanders/EOS"
 
 arch:
   - aarch64
@@ -28,6 +28,10 @@ map:
 # API access
 homeassistant: true
 homeassistant_api: true
+
+# MQTT broker access for the MQTT adapter (credentials via Supervisor Unix socket)
+services:
+  - mqtt:need
 
 # Ports exposed by the add-on
 # 8504 is listed without a host port, so it stays unpublished by default. Users that run

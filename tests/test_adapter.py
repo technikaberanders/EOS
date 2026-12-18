@@ -15,6 +15,7 @@ from akkudoktoreos.adapter.adapter import (
 )
 from akkudoktoreos.adapter.adapterabc import AdapterContainer
 from akkudoktoreos.adapter.homeassistant import HomeAssistantAdapter
+from akkudoktoreos.adapter.mqtt import MQTTAdapter
 from akkudoktoreos.adapter.nodered import NodeREDAdapter
 from akkudoktoreos.core.coreabc import get_adapter
 
@@ -44,10 +45,11 @@ class TestAdapter:
         assert isinstance(adapter, Adapter)
 
     def test_providers_present(self, adapter: AdapterFixture) -> None:
-        """Adapter must contain HA and NodeRED providers."""
-        assert len(adapter.providers) == 2
+        """Adapter should contain HA, NodeRED and MQTT providers."""
+        assert len(adapter.providers) == 3
         assert any(isinstance(p, HomeAssistantAdapter) for p in adapter.providers)
         assert any(isinstance(p, NodeREDAdapter) for p in adapter.providers)
+        assert any(isinstance(p, MQTTAdapter) for p in adapter.providers)
 
     def test_adapter_order(self, adapter: AdapterFixture) -> None:
         """Provider order should match HomeAssistantAdapter -> NodeREDAdapter."""
